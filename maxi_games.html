@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAXI GAMES — Juega gratis</title>
+<style>
+:root{--blue:#1687f8;--ink:#20252d;--muted:#697586;--line:#e8edf3;--bg:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:24px}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1.3px;color:var(--blue);white-space:nowrap}.logo span{color:#20252d}
+.search{flex:1;max-width:560px;position:relative}.search input{width:100%;border:0;background:#f0f3f7;border-radius:14px;padding:13px 16px 13px 43px;font-size:15px;outline:2px solid transparent}.search input:focus{outline-color:#9bcfff}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:27px;color:#7b8796}
+.header-link{font-weight:750;color:#526071;font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:25px 22px 55px}
+.hero{background:linear-gradient(110deg,#0878ee,#45b3ff);border-radius:24px;padding:28px 32px;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:180px}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.05;margin:0 0 10px;letter-spacing:-1.5px}.hero p{margin:0;color:#eaf6ff;font-size:15px}.hero-art{font-size:78px;transform:rotate(-8deg);filter:drop-shadow(0 10px 12px #075db755)}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:21px 0 8px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:750;color:#586577;white-space:nowrap;cursor:pointer}.chip.active,.chip:hover{background:var(--blue);border-color:var(--blue);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 15px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.game{background:#fff;border:1px solid #edf0f4;border-radius:17px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;min-width:0}.game:hover{transform:translateY(-4px);box-shadow:0 10px 25px #25364a13}.thumb{height:132px;display:grid;place-items:center;font-size:55px;position:relative}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff18,transparent 55%)}.game-info{padding:11px 12px 13px}.game-title{font-size:14px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-cat{font-size:12px;color:#8490a0;margin-top:4px}.tag{position:absolute;top:9px;left:9px;background:#fff;color:#3b4655;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:850;z-index:1}
+.empty{display:none;padding:30px;text-align:center;color:var(--muted);background:white;border-radius:15px}
+footer{text-align:center;color:#8792a1;font-size:12px;padding:25px}
+.modal{position:fixed;inset:0;background:#101722bb;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.panel{width:min(650px,100%);background:white;border-radius:22px;padding:20px;box-shadow:0 25px 80px #0004}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h2{margin:0;font-size:20px}.close{border:0;background:#eef2f6;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:18px}.play-area{background:linear-gradient(135deg,#e8f5ff,#f5faff);border-radius:16px;min-height:300px;display:grid;place-items:center;text-align:center;padding:22px}.play-area button{border:0;border-radius:13px;background:var(--blue);color:white;padding:13px 20px;font-weight:850;font-size:16px;cursor:pointer}.score{font-size:38px;font-weight:950;color:#0878ee;margin:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{height:120px}}
+@media(max-width:650px){.top{gap:12px;padding:12px}.header-link{display:none}main{padding:18px 13px 40px}.hero{padding:23px 20px;min-height:155px}.hero-art{font-size:54px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.thumb{height:115px}.section-head{margin-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo">MAXI <span>GAMES</span></div>
+  <div class="search"><input id="search" type="search" placeholder="Busca tu juego favorito..." aria-label="Buscar juegos"></div>
+  <div class="header-link">Juega gratis 🎮</div>
+</div></header>
+<main>
+  <section class="hero">
+    <div><h1>¡Encuentra tu próximo<br>juego favorito!</h1><p>Juega, descubre y diviértete. Todo en un solo lugar.</p></div>
+    <div class="hero-art">🎮</div>
+  </section>
+  <nav class="categories" id="categories" aria-label="Categorías">
+    <button class="chip active" data-cat="Todos">Todos los juegos</button>
+    <button class="chip" data-cat="Acción">⚔️ Acción</button>
+    <button class="chip" data-cat="Carreras">🏎️ Carreras</button>
+    <button class="chip" data-cat="Aventura">🧭 Aventura</button>
+    <button class="chip" data-cat="Terror">👻 Terror</button>
+    <button class="chip" data-cat="Puzzle">🧩 Puzzle</button>
+  </nav>
+  <div class="section-head"><h2>🔥 Juegos para descubrir</h2><small id="count"></small></div>
+  <section class="grid" id="grid">
+    <article class="game" data-title="Tap Rush" data-cat="Acción" data-play="true"><div class="thumb" style="background:linear-gradient(135deg,#ffcf55,#ff8b54)">⚡<span class="tag">NUEVO</span></div><div class="game-info"><div class="game-title">Tap Rush</div><div class="game-cat">Acción · Récord de toques</div></div></article>
+    <article class="game" data-title="Turbo Racer" data-cat="Carreras"><div class="thumb" style="background:linear-gradient(135deg,#8de5ff,#3488f5)">🏎️</div><div class="game-info"><div class="game-title">Turbo Racer</div><div class="game-cat">Carreras</div></div></article>
+    <article class="game" data-title="Mundo Salvaje" data-cat="Aventura"><div class="thumb" style="background:linear-gradient(135deg,#9be7a6,#37a878)">🌴</div><div class="game-info"><div class="game-title">Mundo Salvaje</div><div class="game-cat">Aventura</div></div></article>
+    <article class="game" data-title="Noche Misteriosa" data-cat="Terror"><div class="thumb" style="background:linear-gradient(135deg,#a99be9,#51418f)">👻</div><div class="game-info"><div class="game-title">Noche Misteriosa</div><div class="game-cat">Terror</div></div></article>
+    <article class="game" data-title="Bloques Mágicos" data-cat="Puzzle"><div class="thumb" style="background:linear-gradient(135deg,#ffb6d1,#ee6b9e)">🧩</div><div class="game-info"><div class="game-title">Bloques Mágicos</div><div class="game-cat">Puzzle</div></div></article>
+    <article class="game" data-title="Arena Pixel" data-cat="Acción"><div class="thumb" style="background:linear-gradient(135deg,#f6a56f,#e65b52)">🥊</div><div class="game-info"><div class="game-title">Arena Pixel</div><div class="game-cat">Acción</div></div></article>
+    <article class="game" data-title="Drift City" data-cat="Carreras"><div class="thumb" style="background:linear-gradient(135deg,#b4a4ff,#6555d9)">🚗</div><div class="game-info"><div class="game-title">Drift City</div><div class="game-cat">Carreras</div></div></article>
+    <article class="game" data-title="Isla Secreta" data-cat="Aventura"><div class="thumb" style="background:linear-gradient(135deg,#8ce0d2,#279caa)">🏝️</div><div class="game-info"><div class="game-title">Isla Secreta</div><div class="game-cat">Aventura</div></div></article>
+    <article class="game" data-title="Casa Oscura" data-cat="Terror"><div class="thumb" style="background:linear-gradient(135deg,#8d91a8,#33384c)">🏚️</div><div class="game-info"><div class="game-title">Casa Oscura</div><div class="game-cat">Terror</div></div></article>
+    <article class="game" data-title="Giro Mental" data-cat="Puzzle"><div class="thumb" style="background:linear-gradient(135deg,#ffe28a,#e6a83d)">💡</div><div class="game-info"><div class="game-title">Giro Mental</div><div class="game-cat">Puzzle</div></div></article>
+  </section>
+  <div class="empty" id="empty">No encontramos juegos con ese nombre. Prueba otra búsqueda.</div>
+</main>
+<footer>MAXI GAMES · Tu próximo juego empieza aquí.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="panel"><div class="panel-head"><h2 id="modalTitle">Tap Rush</h2><button class="close" id="close" aria-label="Cerrar">✕</button></div>
+  <div class="play-area" id="playArea"><div><div style="font-size:55px">⚡</div><p>¡Toca el botón tantas veces como puedas en 10 segundos!</p><button id="start">EMPEZAR</button></div></div>
+ </div>
+</div>
+<script>
+const cards=[...document.querySelectorAll('.game')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')];
+let category='Todos';
+function filter(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const ok=(category==='Todos'||c.dataset.cat===category)&&c.dataset.title.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('count').textContent=shown+' juegos';document.getElementById('empty').style.display=shown?'none':'block'}
+search.addEventListener('input',filter);
+chips.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;chips.forEach(x=>x.classList.toggle('active',x===b));filter()}));
+const modal=document.getElementById('modal'), area=document.getElementById('playArea');
+cards.forEach(c=>c.addEventListener('click',()=>{modal.classList.add('show');document.getElementById('modalTitle').textContent=c.dataset.title;launchGame(c.dataset.cat,c.dataset.title)}));
+
+function launchGame(cat,title){
+  if(title==='Tap Rush'){resetGame();return}
+  if(title==='Turbo Racer'||title==='Drift City'){racingGame(title);return}
+  if(title==='Mundo Salvaje'||title==='Isla Secreta'){adventureGame(title);return}
+  if(title==='Noche Misteriosa'||title==='Casa Oscura'){horrorGame(title);return}
+  if(title==='Bloques Mágicos'||title==='Giro Mental'){puzzleGame(title);return}
+  actionGame(title);
+}
+function racingGame(title){
+  let lane=1,score=0,over=false,obstacle=0;
+  area.innerHTML='<div style="width:100%;max-width:390px"><p>Muévete entre carriles y evita los obstáculos. Usa ← → o los botones.</p><div id="track" style="height:210px;position:relative;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(90deg,#424b59 0 32%,#596474 32% 34%,#424b59 34% 66%,#596474 66% 68%,#424b59 68%);border:4px solid #303947"><div id="car" style="position:absolute;bottom:12px;left:calc(50% - 19px);font-size:34px;transition:left .12s">🏎️</div><div id="ob" style="position:absolute;top:0;left:calc(50% - 16px);font-size:30px">🚧</div></div><h3 id="rscore">Puntos: 0</h3><div style="display:flex;justify-content:center;gap:14px"><button id="left">⬅️</button><button id="right">➡️</button></div><p id="rmsg">¡Sobrevive todo lo que puedas!</p></div>';
+  const car=document.getElementById('car'),ob=document.getElementById('ob'),track=document.getElementById('track');
+  function move(d){if(over)return;lane=Math.max(0,Math.min(2,lane+d));car.style.left=['16%','calc(50% - 19px)','75%'][lane]}
+  document.getElementById('left').onclick=()=>move(-1);document.getElementById('right').onclick=()=>move(1);
+  const key=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};document.addEventListener('keydown',key);
+  let y=-35;const timer=setInterval(()=>{if(over){clearInterval(timer);document.removeEventListener('keydown',key);return}y+=7;ob.style.top=y+'px';if(y>175){y=-35;obstacle=Math.floor(Math.random()*3);ob.style.left=['16%','calc(50% - 16px)','75%'][obstacle];score++;document.getElementById('rscore').textContent='Puntos: '+score}if(y>145&&y<190&&obstacle===lane){over=true;document.getElementById('rmsg').textContent='¡Choque! Puntuación: '+score+' · Pulsa Jugar otra vez';const b=document.createElement('button');b.textContent='JUGAR OTRA VEZ';b.onclick=()=>racingGame(title);document.getElementById('rmsg').after(b)}},65);
+}
+function adventureGame(title){
+  let keys=0,step=0;
+  const scenes=[['🌴','Llegaste a una isla misteriosa. ¿Qué camino eliges?','🌊 Playa','🌳 Selva'],['🗺️','Encontraste un mapa. ¿Qué haces?','🧭 Seguir el mapa','🪨 Revisar la cueva'],['💎','¡Encontraste un tesoro escondido!','🏆 Abrir el cofre','↩️ Explorar otra vez']];
+  function show(){const s=scenes[step];area.innerHTML='<div><div style="font-size:65px">'+s[0]+'</div><h3>'+s[1]+'</h3><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button id="a1">'+s[2]+'</button><button id="a2">'+s[3]+'</button></div><p id="admsg">Exploración '+(step+1)+'/3</p></div>';document.getElementById('a1').onclick=()=>choose(0);document.getElementById('a2').onclick=()=>choose(1)}
+  function choose(n){if(step===2){step=0;show();return}step++;show()}show();
+}
+function horrorGame(title){
+  let safe=0,round=0;
+  function next(){round++;if(round>5){area.innerHTML='<div><div style="font-size:55px">🔦</div><h2>¡Escapaste!</h2><p>Lograste salir de la casa misteriosa.</p><button id="hagain">JUGAR OTRA VEZ</button></div>';document.getElementById('hagain').onclick=()=>horrorGame(title);return}
+  const scary=Math.floor(Math.random()*3);area.innerHTML='<div><div style="font-size:60px">🏚️</div><h3>Habitación '+round+': elige una puerta</h3><p>Encuentra la salida sin entrar en la habitación equivocada.</p><div style="display:flex;gap:10px;justify-content:center">'+[0,1,2].map(i=>'<button data-door="'+i+'">🚪 '+(i+1)+'</button>').join('')+'</div><p id="hmsg">Puertas seguras encontradas: '+safe+'/5</p></div>';
+  [...area.querySelectorAll('[data-door]')].forEach(b=>b.onclick=()=>{if(+b.dataset.door===scary){area.innerHTML='<div><div style="font-size:55px">👻</div><h2>¡Te encontró!</h2><p>Inténtalo de nuevo.</p><button id="hagain">REINTENTAR</button></div>';document.getElementById('hagain').onclick=()=>horrorGame(title)}else{safe++;next()}})}
+  next();
+}
+function puzzleGame(title){
+  let values=['🍒','⭐','🚀','🐸','🍒','⭐','🚀','🐸'].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;
+  area.innerHTML='<div><h3>Encuentra las parejas iguales</h3><p>Voltea las cartas y encuentra los 4 pares.</p><div id="memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:330px;margin:auto"></div><p id="pmsg">Movimientos: 0</p><button id="prestart">MEZCLAR Y REINICIAR</button></div>';
+  const board=document.getElementById('memory');
+  values.forEach((v,i)=>{const b=document.createElement('button');b.textContent='❔';b.style.cssText='height:62px;font-size:25px;background:#e8f3ff;color:#167de0;border:0;border-radius:12px';b.onclick=()=>{if(lock||b.dataset.done||b===first)return;b.textContent=v;if(!first){first=b;return}moves++;document.getElementById('pmsg').textContent='Movimientos: '+moves;if(first.textContent===v){first.dataset.done='1';b.dataset.done='1';matched+=2;first=null;if(matched===8)document.getElementById('pmsg').textContent='🏆 ¡Ganaste en '+moves+' movimientos!'}else{lock=true;const old=first;first=null;setTimeout(()=>{old.textContent='❔';b.textContent='❔';lock=false},700)}};board.appendChild(b)});
+  document.getElementById('prestart').onclick=()=>puzzleGame(title);
+}
+function actionGame(title){
+  let score=0,time=15,active=false,timer;
+  area.innerHTML='<div><div style="font-size:55px">🎯</div><h3>¡Atrapa el objetivo!</h3><p>Presiona el botón azul tantas veces como puedas en 15 segundos.</p><div class="score" id="ascore">0</div><button id="hit">¡ATRAPAR!</button><p id="atime">Tiempo: 15 s</p></div>';
+  document.getElementById('hit').onclick=()=>{if(active){score++;document.getElementById('ascore').textContent=score}};
+  const start=document.createElement('button');start.textContent='INICIAR';start.style.marginTop='12px';document.getElementById('hit').after(start);
+  start.onclick=()=>{if(active)return;active=true;start.disabled=true;timer=setInterval(()=>{time--;document.getElementById('atime').textContent='Tiempo: '+time+' s';if(time<=0){clearInterval(timer);active=false;start.textContent='JUGAR OTRA VEZ';start.disabled=false;start.onclick=()=>actionGame(title);document.getElementById('atime').textContent='¡Terminaste! Puntuación: '+score}},1000)};
+}
+function resetGame(){area.innerHTML='<div><div style="font-size:55px">⚡</div><p>¡Toca el botón tantas veces como puedas en 10 segundos!</p><button id="start">EMPEZAR</button></div>';document.getElementById('start').addEventListener('click',startGame)}
+function startGame(){let score=0,time=10;area.innerHTML='<div><div>Tiempo: <b id="time">10</b>s</div><div class="score" id="score">0</div><button id="tap">¡TOCA!</button><p>¡Vamos, consigue tu récord!</p></div>';const tap=document.getElementById('tap');tap.addEventListener('click',()=>{score++;document.getElementById('score').textContent=score});const timer=setInterval(()=>{time--;const t=document.getElementById('time');if(t)t.textContent=time;if(time<=0){clearInterval(timer);area.innerHTML='<div><div style="font-size:50px">🏆</div><h2>¡Se acabó el tiempo!</h2><div class="score">'+score+' toques</div><button id="again">JUGAR OTRA VEZ</button></div>';document.getElementById('again').addEventListener('click',resetGame)}},1000)}
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+filter();
+</script>
+</body>
+</html>
